@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fathom | Ocean freight between Europe and Asia</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Desktop is drawn on the video's 1240px frame: 1rem = 10px at that width */
+:root{--navy:#081a33;--ink:#0f1b2d;--mute:#6c7788;--or:#ff4f12;--bg:#eef2f6;--line:#d9e0e8}
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-size:calc(100vw / 124);scroll-behavior:smooth}
+@media(min-width:1600px){html{font-size:12.9px}}
+body{font-family:'Instrument Sans',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:1.4rem;overflow-x:clip}
+body.lock{overflow:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+h1,h2,h3{font-weight:400;letter-spacing:-.015em}
+
+nav{position:fixed;inset:0 0 auto;height:5.2rem;z-index:50;display:flex;align-items:center;padding:0 2.4rem;background:rgba(248,250,252,.92);backdrop-filter:blur(14px);transition:background .3s,color .3s}
+nav.dark{background:linear-gradient(rgba(6,26,49,.65),rgba(6,26,49,.15));color:#fff}
+.logo{display:flex;align-items:center;gap:.7rem;font-weight:700;font-size:1.5rem}
+.mark{width:1.5rem;height:1.5rem;border-radius:50%;border:.17rem solid currentColor;background:linear-gradient(transparent 50%,currentColor 50%)}
+.pill{position:absolute;left:50%;transform:translateX(-50%);width:38rem;height:3.6rem;border-radius:9rem;background:#e4e9ef;color:#465266;display:flex;align-items:center;gap:1rem;padding:0 .8rem 0 1.6rem;font-size:1.3rem;text-align:left}
+.dark .pill{background:rgba(255,255,255,.1);color:#cdd6e3}
+.pill kbd{margin-left:auto;font:600 1.1rem inherit;background:rgba(120,135,155,.25);border-radius:9rem;padding:.4rem .9rem}
+.dot::before{content:"";display:inline-block;width:.6rem;height:.6rem;background:var(--or);border-radius:.1rem;margin-right:.8rem;vertical-align:.12em;flex:none}
+.links{margin-left:auto;display:flex;align-items:center;gap:2.6rem;font-size:1.3rem}
+.links a:hover{color:var(--or)}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--or);color:#fff;border-radius:9rem;height:4.4rem;padding:0 2.2rem;font-weight:600;font-size:1.35rem;transition:transform .2s,box-shadow .2s,filter .2s}
+.btn.dot::before{background:currentColor}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(255,79,18,.3);filter:brightness(1.05)}
+.btn:active{transform:none}
+.links .btn:hover{color:#fff}
+.dark .links .btn,.btn.white{background:#fff;color:var(--ink)}
+.dark .links .btn::before,.btn.white::before{background:var(--or)}
+.dark .links .btn:hover{color:var(--ink)}
+.burger{display:none;font-size:2rem;padding:.4rem}
+
+#pre{position:fixed;inset:0;z-index:40;background:#061a31;cursor:pointer}
+#pre svg{width:100%;height:100%}
+#pre p{position:absolute;left:2.4rem;bottom:1.6rem;color:#8fa0b8;font-size:1.1rem}
+#hero{height:200vh;position:relative;background:var(--navy)}
+.stick{position:sticky;top:0;height:100vh;overflow:hidden}
+#heroC{width:100%;height:100%;display:block}
+.reveal-clip{clip-path:circle(0 at 90% 71%)}
+#hero h1{position:absolute;left:2.4rem;bottom:3rem;color:#fff;font-size:7rem;line-height:1.04;white-space:pre-line;text-shadow:0 2px 24px rgba(3,15,30,.6)}
+.chip{position:absolute;right:2.4rem;bottom:2.6rem;color:#cdd6e3;background:rgba(255,255,255,.1);border-radius:9rem;padding:.9rem 1.6rem;font-size:1.2rem}
+.sq{position:absolute;top:50%;width:.7rem;height:.7rem;background:#fff}
+
+section{position:relative;scroll-margin-top:5.2rem}
+.head{text-align:center;padding:0 2.4rem}
+.badge{display:inline-block;border:1px solid var(--line);background:rgba(255,255,255,.7);border-radius:.8rem;padding:.4rem 1rem;font-size:1.1rem;font-weight:600}
+.head h2{font-size:4.8rem;margin:1.6rem 0 1.2rem}
+.head p{color:var(--mute);max-width:52rem;margin:0 auto;line-height:1.6}
+.type .off{visibility:hidden}
+.type .car{display:inline-block;width:2px;height:.9em;background:var(--or);vertical-align:-.08em;margin-right:-2px}
+.rv{opacity:0;transform:translateY(3rem);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+#routes{padding:9rem 0 6rem}
+.tools{display:flex;gap:1rem;justify-content:flex-end;flex-wrap:wrap;padding:3rem 2.4rem 1rem}
+.tools input,.tools select{height:3.8rem;border:1px solid var(--line);background:#fff;border-radius:9rem;padding:0 1.6rem;font-size:1.3rem}
+.tools input{width:26rem}
+.row{display:grid;grid-template-columns:40.4rem 20rem 30.6rem 1fr 8rem;align-items:center;padding:0 2.4rem;width:100%;text-align:left}
+.th{height:4rem;border-bottom:1px solid var(--line);color:var(--mute);font-size:1.2rem}
+.th button{text-align:left;font-size:1.2rem;color:var(--mute)}
+.th button:last-child,.row>:last-child{text-align:right}
+.lane{height:7rem;border-bottom:1px solid var(--line);position:relative;transition:background .25s,opacity .5s,transform .5s}
+.lane:hover,.lane.sel{background:#fff}
+.lane:hover::before,.lane.sel::before{content:"";position:absolute;left:.9rem;width:.6rem;height:.6rem;background:var(--or)}
+.lane .nm{font-size:1.9rem}
+.tr{display:flex;align-items:center;gap:1.4rem}.tr>span:first-child{width:6rem}
+.bar{height:2px;background:#66738a;position:relative;width:0;transition:width 1s cubic-bezier(.2,.7,.2,1)}
+.bar::after{content:"";position:absolute;right:0;top:-2px;width:6px;height:6px;background:currentColor;color:#66738a}
+.lane:hover .bar,.lane:hover .bar::after{background:var(--or)}
+.center{text-align:center;padding-top:2.4rem}
+.ghost{border:1px solid var(--line);border-radius:9rem;padding:1rem 2rem;background:#fff;font-size:1.3rem}
+.ghost:hover{border-color:var(--or)}
+
+#services{padding:4rem 2.4rem 8rem}
+.tabs{display:flex;gap:4rem;margin:2rem 0 3.4rem;border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs button{font-size:2.2rem;padding:0 0 1.2rem;color:var(--mute);border-bottom:2px solid transparent;white-space:nowrap;transition:color .25s,border-color .25s}
+.tabs button.on{color:var(--ink);border-color:var(--or)}
+.cards{display:grid;grid-template-columns:78.4rem 1fr;gap:2.4rem}
+.card{background:#fff;border-radius:1.6rem;padding:3.4rem 3.4rem 2.8rem;box-shadow:0 1rem 3rem rgba(20,40,70,.05);min-width:0}
+.ch{display:flex;align-items:center;gap:1.4rem}
+.thumb{width:6rem;height:4.2rem;border-radius:.6rem;background:linear-gradient(#f29a7e,#6b4a66 55%,#10233f 56%)}
+.ch b{display:block}.ch small,.side small{color:var(--mute);font-size:1.2rem}
+.legend{margin-left:auto;display:flex;gap:1.4rem;font-size:1.1rem;color:var(--mute)}
+.legend i{display:inline-block;width:.9rem;height:.9rem;margin-right:.5rem;border:1px solid var(--line)}
+.deckwrap{overflow-x:auto;margin-top:3rem}
+.deck{display:grid;grid-template-columns:repeat(22,2.4rem);grid-auto-rows:3rem;gap:.7rem .4rem;background:#e8edf3;border-radius:2rem 17rem 17rem 2rem;padding:2rem 6rem 2rem 2rem;width:max-content;position:relative}
+.cell{background:linear-gradient(135deg,#d3dae2,#9ba7b6);border-radius:.2rem;opacity:0;transition:opacity .4s,transform .15s,background .2s}
+.in .cell{opacity:1}
+.cell.free{background:#fff;box-shadow:inset 0 0 0 1px #e1e6ed}
+.cell.gap{visibility:hidden}
+.cell.free:hover{transform:scale(1.15);background:#ffd3c2}
+.cell.you{background:var(--or)}
+.cell.tk{cursor:not-allowed}
+#tip{position:fixed;z-index:45;background:#0d1b30;color:#fff;border-radius:1rem;padding:1rem 1.3rem;font-size:1.15rem;pointer-events:none;opacity:0;transform:translate(-50%,-100%);transition:opacity .2s;white-space:nowrap;line-height:1.5}
+#tip b{display:block;font-size:1.9rem;font-weight:500}
+#tip.on{opacity:1}
+.deck .pin{position:absolute;background:#0d1b30;color:#fff;border-radius:1rem;padding:1rem 1.3rem;font-size:1.15rem;transform:translate(-50%,-100%);white-space:nowrap;pointer-events:none;line-height:1.5;z-index:2}
+.pin b{display:block;font-size:1.9rem;font-weight:500}
+.pin::after{content:"";position:absolute;left:50%;bottom:-.5rem;margin-left:-.5rem;border:.5rem solid transparent;border-bottom:0;border-top-color:#0d1b30}
+.side{display:flex;flex-direction:column;align-items:flex-start}
+.side h3{font-size:1.7rem;font-weight:600;margin-bottom:.4rem}
+.side dl{width:100%;margin:2.6rem 0}
+.side dl div{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:1.3rem 0}
+.side dt{color:var(--mute)}
+.side .btn{margin-top:auto}
+
+#promise{text-align:center;padding:4rem 2.4rem 6rem;overflow:hidden;background:#e6ecf2}
+#promise>p{margin-top:1.6rem;color:var(--mute)}
+.stage{position:relative;height:56rem}
+.carried{position:absolute;left:0;right:0;top:3rem;font-size:33rem;line-height:1;color:rgba(20,40,70,.1);letter-spacing:-.03em;white-space:nowrap}
+#crane{position:absolute;left:50%;bottom:2rem;width:58rem;margin-left:-29rem;will-change:transform}
+.segs{display:flex;gap:1rem;justify-content:center}
+.segs button{width:12rem;height:1.2rem;padding:.5rem 0}
+.segs i{display:block;height:2px;background:#c3ccd8;overflow:hidden}
+.segs i::after{content:"";display:block;height:100%;width:0;background:var(--navy)}
+.segs .on i::after{width:100%;transition:width 4s linear}
+.slide{display:flex;align-items:center;justify-content:center;gap:3rem;margin-top:2rem}
+.slide>div{width:36rem;min-height:9rem;transition:opacity .35s}
+.slide h3{font-size:2.6rem;margin-bottom:.8rem}.slide p{color:var(--mute);line-height:1.5}
+.arr{width:4rem;height:4rem;border-radius:50%;border:1px solid var(--line);background:#fff;flex:none}
+.arr:hover{border-color:var(--or);color:var(--or)}
+
+#tracking{padding:6rem 0}
+.map{margin:4.8rem 2.4rem 0;height:49rem;border-radius:2rem;overflow:hidden;position:relative;background:#0c2547;color:#fff}
+.map canvas{width:100%;height:100%;display:block}
+.status{position:absolute;left:2.8rem;top:2.8rem;display:flex;gap:1.6rem;font-size:1.2rem;line-height:1.55;color:#c6d1e0}
+.status b{color:#fff;font-size:1.3rem;display:block}
+.ring{width:6.4rem;height:6.4rem;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--or) var(--p),rgba(255,255,255,.18) 0);position:relative;flex:none}
+.ring::before{content:"";position:absolute;inset:3px;border-radius:50%;background:#0b2142}
+.ring span{position:relative;color:#fff;font-weight:600}
+.onb{position:absolute;right:2.6rem;top:2.8rem;font-size:1.2rem}
+.find{position:absolute;left:50%;transform:translateX(-50%);bottom:2.8rem;width:58.4rem;height:5.6rem;background:#fff;color:var(--ink);border-radius:9rem;display:flex;align-items:center;padding:0 .7rem 0 2.4rem;gap:1.6rem}
+.find label{font-size:1.2rem;color:var(--mute);white-space:nowrap}
+.find input{border:0;outline:0;flex:1;min-width:0;font-weight:600;text-transform:uppercase;background:transparent}
+.find button{width:4.2rem;height:4.2rem;border-radius:50%;background:var(--or);color:#fff;font-size:1.8rem;flex:none;transition:transform .2s}
+.find button:hover{transform:scale(1.08)}
+.err{color:#d22d00;font-size:1.2rem;min-height:1.6rem}
+#terr{text-align:center;margin-top:.8rem}
+#events{margin:1rem 2.4rem 0;display:none;background:#fff;border-radius:1.6rem;padding:2.4rem;grid-template-columns:repeat(5,1fr);gap:1.6rem}
+#events div{border-top:2px solid var(--line);padding-top:1.2rem;font-size:1.25rem;color:var(--mute);line-height:1.5}
+#events div.done{border-color:var(--or);color:var(--ink)}
+
+#cta{height:64rem;color:#fff;text-align:center;overflow:hidden}
+#sunC{position:absolute;inset:0;width:100%;height:100%}
+.ctain{position:relative;padding-top:15rem}
+.ctain h2{font-size:5rem;line-height:1.1;white-space:pre-line}
+.ctain p{max-width:42rem;margin:2.2rem auto;line-height:1.55;color:#d9dfea}
+footer{background:var(--navy);color:#fff;margin-top:-9rem;position:relative;padding:4rem 2.4rem 1.6rem;overflow:hidden}
+.cols{display:grid;grid-template-columns:40.2rem repeat(3,20.2rem) 1fr;font-size:1.3rem;line-height:1.5}
+.cols>p{max-width:29rem}
+.cols h4{color:#6f82a0;font-size:1.15rem;margin-bottom:.8rem;font-weight:500}
+.cols a,.cols button{display:block;font-size:1.3rem;color:#fff;text-align:left;line-height:2.1}
+.cols a:hover,.cols button:hover{color:var(--or)}
+.word{display:block;width:100%;margin-top:9rem;overflow:visible}
+.word text{fill:#fff;font-weight:400}
+.word text{transform:translateY(0);transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.word:not(.in) text{transform:translateY(120px)}
+.own{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;border-top:1px solid #1d3050;padding-top:1.4rem;font-size:1.2rem;color:#8fa0b8}
+.own strong{color:#fff}
+
+dialog{border:0;border-radius:1.6rem;padding:2.8rem;width:min(60rem,94vw);max-height:90vh;margin:auto;color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(5,15,30,.6);backdrop-filter:blur(4px)}
+dialog[open]{animation:pop .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes pop{from{opacity:0;transform:translateY(2rem) scale(.97)}}
+dialog h3{font-size:2.6rem;margin-bottom:1.6rem;padding-right:3rem}
+.x{position:absolute;right:1.6rem;top:1.4rem;font-size:2.4rem}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:.6rem 1.4rem}
+.grid2 .full{grid-column:1/-1}
+.f label{display:block;font-size:1.2rem;color:var(--mute);margin-bottom:.4rem}
+.f input,.f select,.f textarea,.wide{width:100%;border:1px solid var(--line);border-radius:1rem;padding:1rem 1.2rem;font-size:1.4rem;background:#fff}
+.f .bad{border-color:#d22d00}
+.quote{display:flex;justify-content:space-between;align-items:center;margin-top:1rem;gap:1rem;flex-wrap:wrap}
+.quote b{font-size:2.4rem;font-weight:500}
+.list{max-height:40vh;overflow:auto}
+.item{display:flex;justify-content:space-between;gap:1rem;align-items:center;width:100%;text-align:left;border-bottom:1px solid var(--line);padding:1.2rem .4rem;line-height:1.5}
+button.item:hover{background:var(--bg)}
+.ok{width:6rem;height:6rem;border-radius:50%;background:#e4f7ea;color:#14803c;display:grid;place-items:center;font-size:3rem;margin-bottom:1.4rem}
+#toast{position:fixed;left:50%;bottom:2rem;transform:translate(-50%,200%);background:#0d1b30;color:#fff;padding:1.2rem 2rem;border-radius:9rem;z-index:60;transition:transform .35s;max-width:92vw}
+#toast.on{transform:translate(-50%,0)}
+
+@media(max-width:800px){
+ html{font-size:10px}
+ nav{padding:0 1.4rem}
+ .pill{position:static;transform:none;width:auto;margin-left:1rem;flex:1;min-width:0;white-space:nowrap;overflow:hidden}
+ .pill kbd,.pill span{display:none}.pill::after{content:"Track a box"}
+ .burger{display:block;margin-left:.6rem}
+ .links{gap:0;margin-left:.8rem}
+ .links .btn{height:3.6rem;padding:0 1.2rem;font-size:1.2rem;white-space:nowrap}
+ .links a.nl{display:none;position:fixed;top:5.2rem;left:0;right:0;padding:1.6rem 2rem;background:#fff;color:var(--ink);border-bottom:1px solid var(--line);font-size:1.6rem}
+ .links a.nl+a.nl{top:10.6rem}
+ nav.open a.nl{display:block}
+ #hero h1{font-size:clamp(3.4rem,10vw,6rem);left:1.6rem;right:1.6rem;bottom:8rem}
+ .head h2{font-size:3.2rem}
+ .tools{padding:2.4rem 1.6rem 1rem}.tools>*{flex:1;min-width:0}.tools input{width:100%;flex-basis:100%}
+ .th{display:none}
+ .row.lane{grid-template-columns:1fr auto;height:auto;padding:1.4rem 2rem;gap:.6rem;font-size:1.25rem}
+ .lane .nm{font-size:1.6rem}.lane .tr{grid-column:1/-1}
+ .lane>:last-child::after{content:" slots"}
+ #services{padding:4rem 1.6rem}
+ .tabs{gap:2.4rem}.tabs button{font-size:1.7rem}
+ .cards{grid-template-columns:minmax(0,1fr)}
+ .card{padding:2rem 1.6rem}.legend{display:none}
+ .stage{height:36rem}.carried{font-size:27vw;top:6rem}
+ #crane{width:34rem;margin-left:-17rem}
+ .slide{gap:1rem}.slide>div{width:auto;flex:1;min-height:12rem}.segs button{width:7rem}
+ .map{margin:3rem 1.6rem 0;height:46rem}
+ .onb{left:2rem;right:auto;top:11rem}.status{left:2rem;top:2rem}
+ .find{width:calc(100% - 2.4rem);bottom:1.4rem;padding-left:1.6rem}.find label{display:none}
+ #events{grid-template-columns:1fr;margin:1rem 1.6rem 0}
+ .ctain h2{font-size:3.6rem}.ctain{padding:12rem 2rem 0}
+ .cols{grid-template-columns:1fr 1fr;gap:2.4rem}.cols>p{grid-column:1/-1}
+ .word{margin-top:5rem}
+ .grid2{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav" class="dark">
+  <a class="logo" href="#top"><i class="mark"></i>Fathom</a>
+  <button class="pill dot" id="kbtn"><span>Track a box — container number</span><kbd>⌘K</kbd></button>
+  <div class="links">
+    <a class="nl" href="#services">Services</a>
+    <a class="nl" href="#routes">Routes</a>
+    <button class="btn dot" data-book>Book a slot</button>
+  </div>
+  <button class="burger" id="burger" aria-label="Menu">☰</button>
+</nav>
+
+<div id="pre" title="Click to skip">
+  <svg id="map" preserveAspectRatio="none"></svg>
+  <p>Rotterdam → Singapore &nbsp;&nbsp; Day <span id="day">1</span> of 31</p>
+</div>
+
+<main id="top">
+<header id="hero">
+  <div class="stick reveal-clip" id="stick">
+    <canvas id="heroC" aria-label="Container ship at sea"></canvas>
+    <i class="sq" style="left:2.4rem"></i><i class="sq" style="right:2.4rem"></i>
+    <h1 class="type" id="h1"></h1>
+    <span class="chip dot">Loading at Rotterdam</span>
+  </div>
+</header>
+
+<section id="routes">
+  <div class="head">
+    <span class="badge dot">Routes</span>
+    <h2 class="type" data-type="38 trade lanes, weekly departures"></h2>
+    <p>Direct services between Europe, Asia and the Americas.<br>Schedules are published twelve weeks ahead.</p>
+  </div>
+  <div class="tools">
+    <input id="q" type="search" placeholder="Search port, e.g. Colombo" aria-label="Search port">
+    <select id="region" aria-label="Region"><option value="">All regions</option><option>Asia</option><option>Americas</option><option>Middle East &amp; Africa</option></select>
+  </div>
+  <div class="row th">
+    <button data-sort="name">Route</button><button data-sort="freq">Frequency</button><button data-sort="days">Transit</button><button data-sort="next">Next departure</button><button data-sort="slots">Slots</button>
+  </div>
+  <div id="lanes"></div>
+  <div class="center"><button class="ghost" id="more"></button></div>
+</section>
+
+<section id="services">
+  <span class="badge dot">Services</span>
+  <div class="tabs" id="tabs" role="tablist"></div>
+  <div class="cards rv">
+    <div class="card">
+      <div class="ch"><div class="thumb"></div><div><b id="vt"></b><small id="vs"></small></div>
+        <div class="legend"><span><i></i>Free</span><span><i style="background:#aab4c2"></i>Taken</span><span><i style="background:var(--or)"></i>Yours</span></div></div>
+      <div class="deckwrap" id="deckwrap"><div class="deck" id="deck"></div></div>
+    </div>
+    <div class="card side">
+      <h3 id="sn"></h3><small id="sd"></small>
+      <dl><div><dt>Rate</dt><dd id="sr"></dd></div><div><dt>Transit</dt><dd id="st"></dd></div><div><dt>Next sailing</dt><dd id="sx"></dd></div><div><dt>Slots left</dt><dd id="sl"></dd></div></dl>
+      <button class="btn dot" id="slotBtn">Book this slot</button>
+    </div>
+  </div>
+</section>
+
+<section id="promise">
+  <span class="badge dot">Promise</span>
+  <p>Three commitments on every booking, written into the contract.</p>
+  <div class="stage"><div class="carried" id="carried">Carried</div><svg id="crane" viewBox="0 0 580 480" aria-label="Fathom container on a crane"></svg></div>
+  <div class="segs" id="segs"></div>
+  <div class="slide">
+    <button class="arr" id="prev" aria-label="Previous">←</button>
+    <div id="slide"></div>
+    <button class="arr" id="next" aria-label="Next">→</button>
+  </div>
+</section>
+
+<section id="tracking">
+  <div class="head">
+    <span class="badge dot">Tracking</span>
+    <h2 class="type" data-type="Track your container"></h2>
+    <p style="max-width:70rem">Vessel position, ETA and port events, updated every four minutes from AIS data.</p>
+  </div>
+  <div class="map rv">
+    <canvas id="topC"></canvas>
+    <div class="status"><div class="ring" id="ring" style="--p:38%"><span id="pct">38%</span></div>
+      <div><b id="vn">Fathom One</b><span id="vr">Rotterdam → Singapore</span><br><span id="eta"></span></div></div>
+    <span class="onb dot" id="onb">18,212 TEU on board</span>
+    <form class="find" id="find" novalidate><label for="cn">Container number</label><input id="cn" value="MSKU 204 5817" maxlength="13" autocomplete="off"><button aria-label="Track">→</button></form>
+  </div>
+  <p class="err" id="terr" role="alert"></p>
+  <div id="events"></div>
+</section>
+
+<section id="cta">
+  <canvas id="sunC"></canvas>
+  <div class="ctain">
+    <h2 class="type" data-type="Book space&#10;on the next sailing"></h2>
+    <p>Send cargo details, origin and destination. Our desk confirms availability and rates within one business hour.</p>
+    <button class="btn white dot" data-book>Book a slot</button>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="cols">
+    <p>Container shipping from Rotterdam since 1968. Weekly services on 38 trade lanes between Europe, Asia and the Americas.</p>
+    <div><h4>Services</h4><button data-svc="0">Full container</button><button data-svc="1">Shared box</button><button data-svc="2">Reefer</button><button data-svc="3">Project cargo</button></div>
+    <div><h4>Tracking</h4><button id="fTrack">Track a box</button><a href="#routes">Sailing schedule</a><button id="fPorts">Port calls</button><button id="fMine">My bookings</button></div>
+    <div><h4>Offices</h4><button data-office="Rotterdam">Rotterdam</button><button data-office="Hamburg">Hamburg</button><button data-office="Singapore">Singapore</button><button data-office="Santos">Santos</button></div>
+    <div><h4>Desk</h4><a href="mailto:desk@fathom.example">desk@fathom.example</a><a href="tel:+31100000000">+31 10 000 0000</a><button id="fMsg">Open 24/7 · Send a message</button></div>
+  </div>
+  <svg class="word" id="word" viewBox="0 0 1192 300"><text x="0" y="285" font-size="360" textLength="1192" lengthAdjust="spacingAndGlyphs">Fathom</text></svg>
+  <div class="own"><span>© <span id="yr"></span> Fathom</span><strong>Owner: chandrakumarvishanan</strong></div>
+</footer>
+
+<div id="tip"></div><div id="toast" role="status"></div>
+<dialog id="dlg"><button class="x" aria-label="Close">×</button><div id="dbody"></div></dialog>
+
+<script>
+"use strict";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))||[]}catch(e){return[]}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let seed=7; const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const DAY=864e5, now=new Date();
+const nextDow=(d,w=0)=>{const x=new Date(now);x.setDate(x.getDate()+((d-x.getDay()+7)%7||7)+w*7);return x};
+const fmt=d=>d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'}).replace(',','');
+const eur=n=>'€'+Math.round(n).toLocaleString('en-US');
+
+/* ---------- lane data: 38 services ---------- */
+const LANES=[['Rotterdam','Singapore',31,'Weekly',4,'04:40',96,'Asia'],['Hamburg','Shanghai',36,'Weekly',5,'18:00',82,'Asia'],['Antwerp','New York',9,'Twice weekly',6,'06:00',24,'Americas'],['Gdańsk','Busan',42,'Weekly',1,'14:00',8,'Asia'],['Rotterdam','Santos',19,'Weekly',2,'09:30',71,'Americas'],['Algeciras','Colombo',14,'Weekly',3,'20:30',40,'Asia']];
+`Rotterdam,Shanghai,34,A;Rotterdam,Ningbo,35,A;Rotterdam,Hong Kong,33,A;Rotterdam,Colombo,23,A;Hamburg,Singapore,32,A;Hamburg,Busan,39,A;Antwerp,Shenzhen,35,A;Antwerp,Port Klang,30,A;Felixstowe,Singapore,30,A;Le Havre,Ho Chi Minh City,31,A;Genoa,Shanghai,29,A;Genoa,Mumbai,18,A;Piraeus,Qingdao,28,A;Barcelona,Tokyo,34,A;Valencia,Chennai,20,A;Rotterdam,Yokohama,40,A;Rotterdam,Boston,10,W;Rotterdam,Houston,18,W;Rotterdam,Montreal,11,W;Hamburg,Charleston,13,W;Hamburg,Buenos Aires,24,W;Antwerp,Savannah,14,W;Le Havre,Cartagena,15,W;Algeciras,Veracruz,17,W;Barcelona,Callao,26,W;Felixstowe,New York,10,W;Genoa,Halifax,12,W;Rotterdam,Jebel Ali,19,M;Hamburg,Jeddah,15,M;Antwerp,Lagos,18,M;Rotterdam,Durban,23,M;Algeciras,Mombasa,19,M`.split(';').forEach(s=>{const[a,b,d,r]=s.split(',');LANES.push([a,b,+d,rnd()>.8?'Twice weekly':'Weekly',1+Math.floor(rnd()*6),String(4+Math.floor(rnd()*18)).padStart(2,'0')+':00',5+Math.floor(rnd()*110),{A:'Asia',W:'Americas',M:'Middle East & Africa'}[r]])});
+const lanes=LANES.map((l,i)=>{const[from,to,days,freq,dow,time,slots,region]=l;const next=nextDow(dow);next.setHours(+time.slice(0,2),+time.slice(3),0,0);return{i,from,to,days,freq,time,slots,region,next,name:from+' → '+to,rate:Math.round((500+days*24)/10)*10}});
+let sortKey=null,dir=1,showAll=false,selLane=0;
+
+function drawLanes(anim){
+  const q=$('#q').value.trim().toLowerCase(),rg=$('#region').value;
+  let list=lanes.filter(l=>l.name.toLowerCase().includes(q)&&(!rg||l.region===rg));
+  if(sortKey)list.sort((a,b)=>(a[sortKey]>b[sortKey]?1:a[sortKey]<b[sortKey]?-1:0)*dir);
+  const total=list.length, filtering=q||rg;
+  if(!showAll&&!filtering)list=list.slice(0,6);
+  $('#lanes').innerHTML=list.length?list.map(l=>`<button class="row lane ${l.i===selLane?'sel':''}" data-lane="${l.i}"><span class="nm">${l.name}</span><span>${l.freq}</span><span class="tr"><span>${l.days} days</span><i class="bar" data-w="${l.days/42*21}"></i></span><span>${fmt(l.next)} · ${l.time}</span><span>${slotsLeft(l)}</span></button>`).join(''):'<p class="center" style="padding-bottom:2.4rem">No lanes match your search. Try another port.</p>';
+  $('#more').textContent=showAll?'Show fewer lanes':'Show all 38 lanes';
+  $('#more').hidden=!!filtering||total<=6;
+  if(anim!==false&&seen.lanes)growBars();
+}
+const seen={};
+function growBars(){requestAnimationFrame(()=>requestAnimationFrame(()=>$$('.bar').forEach((b,i)=>{b.style.transitionDelay=Math.min(i,8)*70+'ms';b.style.width=b.dataset.w+'rem'})))}
+$('#q').oninput=()=>drawLanes();$('#region').onchange=()=>drawLanes();
+$('#more').onclick=()=>{showAll=!showAll;drawLanes();if(!showAll)$('#routes').scrollIntoView()};
+$$('[data-sort]').forEach(b=>b.onclick=()=>{const k=b.dataset.sort;dir=sortKey===k?-dir:1;sortKey=k;drawLanes()});
+$('#lanes').onclick=e=>{const b=e.target.closest('[data-lane]');if(!b)return;selLane=+b.dataset.lane;picked=null;drawLanes(false);$$('.bar').forEach(x=>x.style.width=x.dataset.w+'rem');drawService();$('#services').scrollIntoView()};
+
+/* ---------- services + deck plan ---------- */
+const SVC=[{n:'Full container',d:'FCL, 20ft, 40ft and 40ft high cube',m:1,u:'40ft high cube',min:1240},
+ {n:'Shared box',d:'LCL, priced per cubic metre, from 1 m³',m:.07,u:'LCL space (per m³)',min:85},
+ {n:'Reefer',d:'Temperature controlled, -30°C to +30°C',m:1.7,u:'40ft reefer',min:2100},
+ {n:'Project cargo',d:'Out-of-gauge and heavy-lift on flat racks',m:2.6,u:'Flat rack',min:3200}];
+let svc=0,picked=null;
+const decks=SVC.map((s,k)=>{seed=101+k*37+1;const a=[];for(let r=0;r<8;r++)for(let c=0;c<22;c++){const gap=c>=20&&(r<2||r>5);const v=rnd();a.push({r,c,state:gap?'gap':(r===3&&c===12)?'free':v<.16?'gapx':v<.3?'free':'tk'})}return a.map(x=>(x.state==='gapx'?{...x,state:'free'}:x))});
+const price=()=>Math.round((lanes[selLane].rate+600*(selLane===0))*SVC[svc].m/10)*10;
+const fromRate=()=>Math.max(SVC[svc].min,Math.round(price()*.72/10)*10);
+function pickDefault(){const d=decks[svc];picked=d.find(x=>x.r===3&&x.c===12&&x.state==='free')||d.find(x=>x.state==='free')}
+const slotName=c=>`Bay ${String(c.c+2).padStart(2,'0')} · Row ${String(c.r+1).padStart(2,'0')}`;
+const slotHtml=c=>`${slotName(c)}<b>${eur(price())}</b>${SVC[svc].u} · ${fmt(lanes[selLane].next)}`;
+const booked=()=>store.get('fathom_bookings').filter(b=>b.lane===selLane);
+const slotsLeft=l=>Math.max(0,l.slots-store.get('fathom_bookings').filter(b=>b.lane===l.i).reduce((n,b)=>n+b.qty,0));
+function drawDeck(){
+  const d=decks[svc],mine=booked().filter(b=>b.svc===SVC[svc].n).map(b=>b.slot);
+  if(picked&&mine.includes(slotName(picked)))picked=d.find(x=>x.state==='free'&&!mine.includes(slotName(x)));
+  $('#deck').innerHTML=d.map((c,i)=>`<button class="cell ${c.state==='gap'?'gap':c===picked||mine.includes(slotName(c))?'you':c.state}" data-i="${i}" style="transition-delay:${c.c*25}ms,0ms,0ms" aria-label="${slotName(c)} ${c===picked?'selected':c.state==='tk'?'taken':'free'}" ${c.state==='gap'?'tabindex="-1"':''}></button>`).join('')+(picked?'<div class="pin" id="pin"></div>':'');
+  if(picked){const el=$(`#deck [data-i="${d.indexOf(picked)}"]`),p=$('#pin');p.innerHTML=slotHtml(picked);p.style.left=el.offsetLeft+el.offsetWidth/2+'px';p.style.top=el.offsetTop-8+'px'}
+}
+function drawService(){
+  if(!picked)pickDefault();
+  const l=lanes[selLane],s=SVC[svc],code=p=>({Rotterdam:'RTM',Singapore:'SIN',Hamburg:'HAM',Shanghai:'SHA',Antwerp:'ANR','New York':'NYC',Gdańsk:'GDN',Busan:'PUS',Santos:'SSZ',Algeciras:'ALG',Colombo:'CMB'}[p]||p.slice(0,3).toUpperCase());
+  $('#tabs').innerHTML=SVC.map((x,i)=>`<button role="tab" aria-selected="${i===svc}" class="${i===svc?'on':''}" data-tab="${i}">${x.n}</button>`).join('');
+  $('#vt').textContent=`Fathom One · ${code(l.from)} — ${code(l.to)}`;$('#vs').textContent=`Departs ${fmt(l.next)} · ${l.days} days at sea`;
+  $('#sn').textContent=s.n;$('#sd').textContent=s.d;$('#sr').textContent='from '+eur(fromRate());
+  $('#st').textContent=l.days+' days';$('#sx').textContent=fmt(l.next);$('#sl').textContent=slotsLeft(l);
+  drawDeck();
+  if(picked){const w=$('#deckwrap'),p=$('#pin');if(p)w.scrollLeft=p.offsetLeft-w.clientWidth/2}
+}
+$('#tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(b){svc=+b.dataset.tab;picked=null;drawService()}};
+$('#deck').onclick=e=>{const b=e.target.closest('.cell');if(!b)return;const c=decks[svc][b.dataset.i];if(c.state==='tk'||booked().some(x=>x.svc===SVC[svc].n&&x.slot===slotName(c)))return toast('That slot is already taken.');picked=c;hideTip();drawDeck()};
+const tip=$('#tip'),hideTip=()=>tip.classList.remove('on');
+$('#deck').onmouseover=e=>{const b=e.target.closest('.cell');if(!b)return hideTip();const c=decks[svc][b.dataset.i];if(c===picked)return hideTip();const r=b.getBoundingClientRect();tip.innerHTML=c.state==='tk'?slotName(c)+'<br>Taken':slotHtml(c);tip.style.left=r.left+r.width/2+'px';tip.style.top=r.top-8+'px';tip.classList.add('on')};
+$('#deck').onmouseleave=hideTip;
+$('#slotBtn').onclick=()=>openBooking(picked?slotName(picked):'');
+
+/* ---------- modal, toast ---------- */
+const dlg=$('#dlg');
+function modal(html){$('#dbody').innerHTML=html;if(!dlg.open)dlg.showModal();document.body.classList.add('lock');dlg.scrollTop=0}
+$('.x').onclick=()=>dlg.close();
+dlg.addEventListener('close',()=>document.body.classList.remove('lock'));
+dlg.addEventListener('mousedown',e=>{if(e.target===dlg){const r=dlg.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dlg.close()}});
+let tt;function toast(m){const t=$('#toast');(dlg.open?dlg:document.body).appendChild(t);t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)}
+const field=(id,label,control,full)=>`<div class="f ${full?'full':''}"><label for="${id}">${label}</label>${control}<div class="err" id="e-${id}"></div></div>`;
+function validate(rules){let first=null;for(const[id,test,msg]of rules){const el=$('#'+id),ok=test(el.value.trim());el.classList.toggle('bad',!ok);$('#e-'+id).textContent=ok?'':msg;if(!ok&&!first)first=el}if(first)first.focus();return!first}
+const isMail=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+
+/* ---------- booking ---------- */
+function openBooking(slot){
+  modal(`<h3>Book a slot</h3><form id="bf" novalidate class="grid2">
+  ${field('b-svc','Service',`<select id="b-svc">${SVC.map((s,i)=>`<option value="${i}" ${i===svc?'selected':''}>${s.n}</option>`).join('')}</select>`)}
+  ${field('b-lane','Route',`<select id="b-lane">${lanes.map(l=>`<option value="${l.i}" ${l.i===selLane?'selected':''}>${l.name}</option>`).join('')}</select>`)}
+  ${field('b-date','Sailing date','<select id="b-date"></select>')}
+  ${field('b-qty','Containers (or m³ for shared box)','<input id="b-qty" type="number" min="1" max="100" value="1">')}
+  ${field('b-cargo','Cargo description','<input id="b-cargo" placeholder="e.g. machine parts">')}
+  ${field('b-kg','Total weight (kg)','<input id="b-kg" type="number" min="1" placeholder="12000">')}
+  ${field('b-name','Your name','<input id="b-name" autocomplete="name">')}
+  ${field('b-co','Company','<input id="b-co" autocomplete="organization">')}
+  ${field('b-mail','Email','<input id="b-mail" type="email" autocomplete="email">')}
+  ${field('b-tel','Phone','<input id="b-tel" type="tel" autocomplete="tel">')}
+  <div class="full quote"><div><small>Estimated all-in rate${slot?' · '+slot:''}</small><br><b id="b-total"></b></div><button class="btn dot">Send booking request</button></div></form>`);
+  const calc=()=>{const s=+$('#b-svc').value,l=lanes[+$('#b-lane').value],q=Math.max(1,+$('#b-qty').value||1);const unit=Math.round((l.rate+600*(l.i===0))*SVC[s].m/10)*10;$('#b-total').textContent=eur(unit*q);return unit*q};
+  const dates=()=>{const l=lanes[+$('#b-lane').value];$('#b-date').innerHTML=[0,1,2,3,4,5].map(w=>{const d=new Date(+l.next+w*7*DAY);return`<option value="${+d}">${fmt(d)} · ${l.time}</option>`}).join('')};
+  dates();calc();
+  $('#bf').oninput=e=>{if(e.target.id==='b-lane')dates();calc()};
+  $('#bf').onsubmit=e=>{e.preventDefault();
+    if(!validate([['b-qty',v=>Number.isInteger(+v)&&+v>=1&&+v<=100,'Enter a whole number from 1 to 100.'],['b-cargo',v=>v.length>2,'Describe the cargo.'],['b-kg',v=>+v>0,'Enter the weight in kg.'],['b-name',v=>v.length>1,'Enter your name.'],['b-mail',isMail,'Enter a valid email.'],['b-tel',v=>/^\+?[\d\s()-]{7,}$/.test(v),'Enter a valid phone number.']]))return;
+    const l=lanes[+$('#b-lane').value],all=store.get('fathom_bookings');
+    if(+$('#b-qty').value>slotsLeft(l)){$('#e-b-qty').textContent=`Only ${slotsLeft(l)} slots left on this route.`;return}
+    const b={ref:'FTH-'+Date.now().toString(36).toUpperCase().slice(-6),box:'FTHU '+String(100+Math.floor(Math.random()*900))+' '+String(1000+Math.floor(Math.random()*9000)),lane:l.i,route:l.name,svc:SVC[+$('#b-svc').value].n,date:+$('#b-date').value,qty:+$('#b-qty').value,total:calc(),name:$('#b-name').value.trim(),email:$('#b-mail').value.trim(),slot:+$('#b-lane').value===selLane&&SVC[+$('#b-svc').value].n===SVC[svc].n?slot:''};
+    all.unshift(b);store.set('fathom_bookings',all);picked=null;drawLanes();drawService();
+    modal(`<div class="ok">✓</div><h3>Booking request saved</h3><p style="line-height:1.7">Thank you, ${esc(b.name)}.<br>Reference <b>${b.ref}</b><br>Container <b>${b.box}</b><br>${esc(b.route)} · ${fmt(new Date(b.date))} · ${eur(b.total)}<br><small>Demo site: the request is stored in this browser only.</small></p><p style="margin-top:1.6rem"><button class="btn dot" id="goTrack">Track this container</button> <button class="ghost" id="goMine">My bookings</button></p>`);
+    $('#goTrack').onclick=()=>{dlg.close();$('#cn').value=b.box;track(b.box);$('#tracking').scrollIntoView()};$('#goMine').onclick=myBookings;
+  };
+}
+$$('[data-book]').forEach(b=>b.onclick=()=>openBooking(''));
+function myBookings(){
+  const all=store.get('fathom_bookings');
+  modal(`<h3>My bookings</h3><div class="list">${all.length?all.map(b=>`<div class="item"><span><b>${esc(b.ref)}</b> · ${esc(b.route)}<br><small>${esc(b.box)} · ${esc(b.svc)} × ${+b.qty} · ${fmt(new Date(b.date))} · ${eur(b.total)}</small></span><button class="ghost" data-cancel="${esc(b.ref)}">Cancel</button></div>`).join(''):'<p>No bookings yet.</p>'}</div>`);
+  $$('[data-cancel]').forEach(x=>x.onclick=()=>{if(x.textContent==='Cancel'){x.textContent='Confirm cancel';return}store.set('fathom_bookings',store.get('fathom_bookings').filter(b=>b.ref!==x.dataset.cancel));picked=null;drawLanes();drawService();myBookings();toast('Booking cancelled.')});
+}
+
+/* ---------- tracking ---------- */
+const BOXES={MSKU2045817:{v:'Fathom One',lane:0,p:.38},TCLU7781204:{v:'Fathom Tide',lane:1,p:.72},HLXU3309561:{v:'Fathom Meridian',lane:2,p:.55},CMAU5520183:{v:'Fathom Lanka',lane:5,p:.9},FTHU1000001:{v:'Fathom Aurora',lane:4,p:1}};
+let shipShift=0;
+function lookup(raw){
+  const k=raw.replace(/\s/g,'').toUpperCase();
+  if(BOXES[k])return BOXES[k];
+  const b=store.get('fathom_bookings').find(x=>x.box.replace(/\s/g,'')===k);
+  if(b){const l=lanes[b.lane];return{v:'Fathom One',lane:b.lane,p:clamp((Date.now()-b.date)/(l.days*DAY)),dep:b.date}}
+  return null;
+}
+function show(r,events){
+  const l=lanes[r.lane],dep=new Date(r.dep||Date.now()-r.p*l.days*DAY),eta=new Date(+dep+l.days*DAY),pc=Math.round(r.p*100);
+  $('#ring').style.setProperty('--p',pc+'%');$('#pct').textContent=pc+'%';$('#vn').textContent=r.v;$('#vr').textContent=l.name;$('#eta').textContent='ETA '+fmt(eta);
+  $('#onb').textContent=r.p===0?'Awaiting loading':r.p>=1?'Discharged':(r.p*l.days|0)+' of '+l.days+' days at sea';
+  shipShift=r.p-.38;
+  if(events){const e=$('#events');e.style.display='grid';e.innerHTML=[['Booking confirmed',0,new Date(+dep-7*DAY)],['Gated in at '+l.from,0,new Date(+dep-2*DAY)],['Vessel departed',.001,dep],['In transit',.02,new Date(+dep+l.days*DAY/2)],['Arrival at '+l.to,1,eta]].map(([n,t,d],i)=>`<div class="${i<1||(i===1&&Date.now()>d)||(i>1&&r.p>=t)?'done':''}"><b>${n}</b><br>${fmt(d)}</div>`).join('')}
+}
+function track(v){
+  const k=v.replace(/\s/g,'').toUpperCase(),err=$('#terr');
+  if(!/^[A-Z]{4}\d{7}$/.test(k)){err.textContent='Use 4 letters and 7 digits, for example MSKU 204 5817.';$('#events').style.display='none';return false}
+  const r=lookup(k);
+  if(!r){err.textContent='No container found. Try MSKU 204 5817, TCLU 778 1204, or one of your bookings.';$('#events').style.display='none';return false}
+  err.textContent='';show(r,true);return true;
+}
+$('#find').onsubmit=e=>{e.preventDefault();if(track($('#cn').value))toast('Position updated.')};
+
+/* ---------- popups: search (Ctrl/⌘ K), ports, offices, message ---------- */
+function palette(){
+  modal(`<h3>Track a box or find a route</h3><input class="wide" id="pq" placeholder="Container number or port" autocomplete="off"><div class="list" id="pr" style="margin-top:1rem"></div>`);
+  const draw=()=>{const q=$('#pq').value.trim(),k=q.replace(/\s/g,'').toUpperCase();const box=/^[A-Z]{4}\d{7}$/.test(k);
+    $('#pr').innerHTML=(box?`<button class="item" data-pbox="${k}">Track container ${k}<span>→</span></button>`:'')+(!q?'<button class="item" data-pbox="MSKU 204 5817">Sample: MSKU 204 5817<span>→</span></button>':'')+lanes.filter(l=>l.name.toLowerCase().includes(q.toLowerCase())).slice(0,6).map(l=>`<button class="item" data-plane="${l.i}">${l.name}<span>${l.days} days</span></button>`).join('')||'<p>No matches.</p>'};
+  draw();$('#pq').oninput=draw;$('#pq').focus();
+  $('#pq').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();const f=$('#pr button');if(f)f.click()}};
+  $('#pr').onclick=e=>{const b=e.target.closest('button');if(!b)return;dlg.close();if(b.dataset.pbox){$('#cn').value=b.dataset.pbox;track(b.dataset.pbox);$('#tracking').scrollIntoView()}else{selLane=+b.dataset.plane;picked=null;drawService();$('#services').scrollIntoView()}};
+}
+$('#kbtn').onclick=palette;$('#fTrack').onclick=palette;$('#fMine').onclick=myBookings;
+addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();palette()}});
+$('#fPorts').onclick=()=>modal(`<h3>Upcoming port calls</h3><div class="list">${[...lanes].sort((a,b)=>a.next-b.next).slice(0,12).map(l=>`<div class="item"><span>${l.from}<br><small>to ${l.to}</small></span><span>${fmt(l.next)} · ${l.time}</span></div>`).join('')}</div>`);
+const OFF={Rotterdam:['Head office · Europaweg, Maasvlakte','+31 10 000 0000'],Hamburg:['HafenCity office','+49 40 000 0000'],Singapore:['Asia hub · Tanjong Pagar','+65 6000 0000'],Santos:['South America desk · Port district','+55 13 0000 0000']};
+$$('[data-office]').forEach(b=>b.onclick=()=>{const n=b.dataset.office,o=OFF[n];modal(`<h3>${n}</h3><p style="line-height:1.8">${o[0]}<br>${o[1]}<br>Mon–Fri, 08:30–18:00 local time</p><p style="margin-top:1.6rem"><button class="btn dot" id="om">Send a message</button></p>`);$('#om').onclick=()=>message(n)});
+function message(office){
+  modal(`<h3>Message the desk</h3><form id="mf" novalidate class="grid2">${field('m-name','Name','<input id="m-name">')}${field('m-mail','Email','<input id="m-mail" type="email">')}${field('m-text','Message','<textarea id="m-text" rows="4"></textarea>',1)}<div class="full"><button class="btn dot">Send message</button></div></form>`);
+  $('#mf').onsubmit=e=>{e.preventDefault();if(!validate([['m-name',v=>v.length>1,'Enter your name.'],['m-mail',isMail,'Enter a valid email.'],['m-text',v=>v.length>=10,'Write at least 10 characters.']]))return;const a=store.get('fathom_messages');a.push({office:office||'Desk',name:$('#m-name').value,email:$('#m-mail').value,text:$('#m-text').value,at:Date.now()});store.set('fathom_messages',a);modal('<div class="ok">✓</div><h3>Message saved</h3><p>Thank you. This demo stores it in your browser; connect a server to deliver it.</p>')};
+}
+$('#fMsg').onclick=()=>message();
+$$('[data-svc]').forEach(b=>b.onclick=()=>{svc=+b.dataset.svc;picked=null;drawService();$('#services').scrollIntoView()});
+$('#burger').onclick=()=>$('#nav').classList.toggle('open');
+$$('.nl').forEach(a=>a.onclick=()=>$('#nav').classList.remove('open'));
+
+/* ---------- typewriter ---------- */
+function type(el,text,speed=24){
+  clearInterval(el._t);el.setAttribute('aria-label',text);let n=0;
+  const step=()=>{n++;const done=n>=text.length;el.innerHTML=esc(text.slice(0,n))+(done?'':'<i class="car"></i>')+'<span class="off">'+esc(text.slice(n))+'</span>';if(done)clearInterval(el._t)};
+  el._t=setInterval(step,speed);step();
+}
+$$('[data-type]').forEach(el=>el.innerHTML='<span class="off">'+esc(el.dataset.type)+'</span>');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;io.unobserve(t);
+  if(t.dataset.type)type(t,t.dataset.type);else if(t.id==='lanes'){seen.lanes=1;growBars()}else t.classList.add('in')}),{threshold:.15});
+$$('[data-type],.rv,#lanes,#word').forEach(e=>io.observe(e));
+
+/* ---------- promise slider + crane ---------- */
+const PROM=[['All-in rates','Surcharges and port fees are included in the quoted price.'],['Space confirmed','Once we confirm your slot, your box sails on that vessel or we rebook it free.'],['Honest updates','If a sailing shifts, you hear from us within four hours with a new ETA.']];
+let pi=0,pt;
+function slide(i){pi=(i+3)%3;const s=$('#slide');s.style.opacity=0;setTimeout(()=>{s.innerHTML=`<h3>${PROM[pi][0]}</h3><p>${PROM[pi][1]}</p>`;s.style.opacity=1},200);
+  $('#segs').innerHTML=PROM.map((p,k)=>`<button data-k="${k}" aria-label="${p[0]}" ><i></i></button>`).join('');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>$$('#segs button')[pi].classList.add('on')));
+  clearTimeout(pt);pt=setTimeout(()=>slide(pi+1),4000)}
+$('#segs').onclick=e=>{const b=e.target.closest('button');if(b)slide(+b.dataset.k)};
+$('#prev').onclick=()=>slide(pi-1);$('#next').onclick=()=>slide(pi+1);
+(()=>{let ribs='';for(let x=18;x<566;x+=22)ribs+=`<rect x="${x}" y="212" width="10" height="246" fill="#0a1f47"/><rect x="${x+10}" y="212" width="3" height="246" fill="#23458a"/>`;
+$('#crane').innerHTML=`<path d="M282 -400V70M298 -400V70" stroke="#27303f" stroke-width="3"/>
+<defs><pattern id="hz" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="14" height="14" fill="#e9a21f"/><rect width="7" height="14" fill="#26282c"/></pattern></defs>
+<rect x="272" y="62" width="36" height="56" rx="10" fill="url(#hz)"/><circle cx="290" cy="128" r="11" fill="none" stroke="#27303f" stroke-width="5"/>
+<path d="M290 138L12 204M290 138L568 204M290 138L44 208M290 138L536 208" stroke="#27303f" stroke-width="3" fill="none"/>
+<rect x="6" y="198" width="568" height="272" rx="4" fill="#102a5c"/>${ribs}<rect x="6" y="198" width="568" height="16" fill="#1b3a78"/><rect x="6" y="456" width="568" height="14" fill="#071836"/>
+<rect x="120" y="462" width="32" height="12" fill="#dfe6ee"/><rect x="420" y="462" width="32" height="12" fill="#dfe6ee"/>
+<g transform="translate(150 335)"><circle cx="0" cy="0" r="30" fill="none" stroke="#fff" stroke-width="6"/><path d="M-30 0a30 30 0 0 0 60 0z" fill="#fff"/><text x="48" y="22" fill="#fff" font-size="66" font-weight="600">Fathom</text></g>`})();
+
+/* ---------- ship renderer (small 3D engine on canvas) ---------- */
+function fit(c){const d=Math.min(devicePixelRatio||1,1.5),w=c.clientWidth,h=c.clientHeight;if(c.width!==Math.round(w*d)||c.height!==Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);return[x,w,h]}
+const tile=(()=>{const c=document.createElement('canvas');c.width=c.height=512;const x=c.getContext('2d');seed=55;
+  for(let i=0;i<2600;i++){const px=rnd()*512,py=rnd()*512,w=4+rnd()*22,l=rnd();x.strokeStyle=l>.93?'rgba(170,215,245,.45)':l>.5?'rgba(70,135,185,.3)':'rgba(2,14,30,.45)';x.lineWidth=1+rnd()*2;
+    for(const ox of[-512,0,512])for(const oy of[-512,0,512]){x.beginPath();x.moveTo(px+ox,py+oy);x.quadraticCurveTo(px+ox+w/2,py+oy-3-rnd()*2,px+ox+w,py+oy+1);x.stroke()}}
+  return c})();
+const COL=['#b9481f','#d96a2b','#8d3220','#1f4f7d','#2b6a8c','#dcc3a2','#c5cbd0','#5d6f45','#a8552d','#233b5e','#e08a46'];
+const shade=(h,f)=>{const n=parseInt(h.slice(1),16);return`rgb(${Math.min(255,(n>>16)*f)|0},${Math.min(255,(n>>8&255)*f)|0},${Math.min(255,(n&255)*f)|0})`};
+const HULL=[[-4.6,-22],[4.6,-22],[5.4,-17],[5.4,8],[4.7,12],[3.1,15.4],[0,18],[-3.1,15.4],[-4.7,12],[-5.4,8],[-5.4,-17]];
+const boxes=[];seed=99;
+for(let z=-17;z<8.5;z+=2.3)for(let x=-4.5;x<4.6;x+=1.02){const n=2+Math.floor(rnd()*3);for(let k=0;k<n;k++)boxes.push({x,z,y:k*.8,c:COL[Math.floor(rnd()*COL.length)],top:k===n-1})}
+const foam=[];for(let i=0;i<700;i++)foam.push({s:i%2?1:-1,t:rnd(),o:rnd(),r:.12+rnd()*.45});
+
+function renderShip(ctx,W,H,o,t){
+  const cy=Math.cos(o.yaw),sy=Math.sin(o.yaw),cp=Math.cos(o.pitch),sp=Math.sin(o.pitch),D=o.dist,F=o.scale*D;
+  const P=(x,y,z)=>{const X=x*cy+z*sy,Z=-x*sy+z*cy;const depth=D-(Z*cp+y*sp),s=F/depth;return[o.cx+X*s,o.cy+(Z*sp-y*cp)*s,depth,s]};
+  const poly=(pts,fill)=>{ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.fillStyle=fill;ctx.fill()};
+  // sea
+  ctx.fillStyle='#0b2b4b';ctx.fillRect(0,0,W,H);
+  const pat=ctx.createPattern(tile,'repeat');
+  pat.setTransform(new DOMMatrix().translate(-sy*t*26,cy*t*26*(o.flat?0:1)));ctx.fillStyle=pat;ctx.fillRect(0,0,W,H);
+  const g=ctx.createLinearGradient(0,0,W,H);g.addColorStop(0,'rgba(20,80,125,.25)');g.addColorStop(1,'rgba(2,10,28,.55)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  // wake and bow foam
+  for(const f of foam){const u=(f.t+t*.09)%1,z=17-u*56,edge=z>8?5.4*(18-z)/10:5.4,spread=edge+.3+u*u*11*(.4+f.o*.6)+f.o*1.1;const p=P(f.s*spread,-1.6,z);ctx.globalAlpha=(1-u)*(.3+f.o*.5);ctx.fillStyle='#e8f4ff';ctx.beginPath();ctx.ellipse(p[0],p[1],f.r*p[3]*(1+u),f.r*p[3]*.55*(1+u),0,0,7);ctx.fill()}
+  ctx.globalAlpha=1;
+  // hull
+  const deck=HULL.map(([x,z])=>P(x,0,z)),water=HULL.map(([x,z])=>P(x*.82,-2.1,z*.96));
+  const sides=HULL.map((_,i)=>{const j=(i+1)%HULL.length;return{q:[deck[i],deck[j],water[j],water[i]],d:deck[i][2]+deck[j][2]}}).sort((a,b)=>b.d-a.d);
+  sides.forEach((s,i)=>{poly(s.q,shade('#c9421a',.55+i/sides.length*.45))});
+  poly(deck,'#d8561f');ctx.strokeStyle='#ff9a62';ctx.lineWidth=1.5;ctx.stroke();
+  // bow deck fittings
+  const cyl=(x,z,r,h,c)=>{const a=P(x,0,z),b=P(x,h,z);ctx.strokeStyle=c;ctx.lineWidth=Math.max(1,r*a[3]);ctx.lineCap='round';ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke()};
+  for(const[x,z]of[[-3,10.5],[-1.6,11],[1.6,11],[3,10.5],[-2.4,13],[2.4,13],[-.9,14.6],[.9,14.6]]){cyl(x,z,.55,.5,'#8e2e10');cyl(x,z+.7,.3,.3,'#f08a4c')}
+  // cargo and bridge, painted far to near
+  const items=[...boxes,{bridge:1,x:0,y:1,z:-19.6}].map(b=>({b,d:P(b.x,b.y+.4,b.z)[2]})).sort((a,b)=>b.d-a.d);
+  const cuboid=(x,y,z,w,h,l,c,ribs)=>{const x0=x-w/2,x1=x+w/2,z0=z-l/2,z1=z+l/2,y1=y+h;
+    const face=(pts,f,draw)=>{const q=pts.map(p=>P(...p));let a=0;for(let i=0;i<4;i++){const m=q[i],n=q[(i+1)%4];a+=m[0]*n[1]-n[0]*m[1]}if(a<=0)return;poly(q,shade(c,f));ctx.strokeStyle='rgba(0,0,0,.28)';ctx.lineWidth=.7;ctx.stroke();
+      if(ribs&&draw){ctx.beginPath();for(let k=1;k<6;k++){const u=k/6;ctx.moveTo(q[0][0]+(q[1][0]-q[0][0])*u,q[0][1]+(q[1][1]-q[0][1])*u);ctx.lineTo(q[3][0]+(q[2][0]-q[3][0])*u,q[3][1]+(q[2][1]-q[3][1])*u)}ctx.stroke()}};
+    face([[x0,y1,z0],[x1,y1,z0],[x1,y1,z1],[x0,y1,z1]],1.15,false);
+    face([[x0,y1,z1],[x1,y1,z1],[x1,y,z1],[x0,y,z1]],.8,true);
+    face([[x1,y1,z0],[x0,y1,z0],[x0,y,z0],[x1,y,z0]],.7,true);
+    face([[x1,y1,z1],[x1,y1,z0],[x1,y,z0],[x1,y,z1]],.62,true);
+    face([[x0,y1,z0],[x0,y1,z1],[x0,y,z1],[x0,y,z0]],.62,true)};
+  for(const{b}of items){if(b.bridge){cuboid(0,0,-19.6,8.2,3,1.6,'#c3cad1',true);cuboid(0,3,-19.6,9.4,.6,1.3,'#e6eaee',false)}else cuboid(b.x,b.y,b.z,.96,.77,2.14,b.c,true)}
+  // foremast
+  const m0=P(0,0,12.4),m1=P(0,7,12.4);ctx.strokeStyle='#eef1f4';ctx.lineWidth=Math.max(1,.14*m0[3]);
+  for(const dx of[-.9,.9]){const b=P(dx,0,12.4);ctx.beginPath();ctx.moveTo(b[0],b[1]);ctx.lineTo(m1[0],m1[1]);ctx.stroke()}
+  ctx.beginPath();ctx.moveTo(m0[0],m0[1]);ctx.lineTo(m1[0],m1[1]);ctx.stroke();
+  for(const h of[2,3.8,5.4]){const a=P(-1+h/9,h,12.4),b=P(1-h/9,h,12.4);ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke()}
+}
+
+/* ---------- sunset ---------- */
+function sunset(t){
+  const[x,W,H]=fit($('#sunC'));const g=x.createLinearGradient(0,0,0,H);
+  [[0,'#e99585'],[.15,'#f29b80'],[.32,'#9a6675'],[.48,'#3b3b60'],[.66,'#132447'],[1,'#081a33']].forEach(s=>g.addColorStop(...s));x.fillStyle=g;x.fillRect(0,0,W,H);
+  seed=33;for(let i=0;i<26;i++){const px=(rnd()*(W+400)+t*5*(1+rnd()))%(W+400)-200,py=rnd()*H*.28,r=40+rnd()*120;x.save();x.translate(px,py);x.scale(1,.22);const c=x.createRadialGradient(0,0,0,0,0,r);c.addColorStop(0,i%2?'rgba(255,130,100,.55)':'rgba(120,80,115,.35)');c.addColorStop(1,'rgba(255,140,110,0)');x.fillStyle=c;x.fillRect(-r,-r,2*r,2*r);x.restore()}
+  const s=Math.max(W/1240,.55),sx=((t*4)%90),sy=H*.46+Math.sin(t)*2;x.save();x.translate(sx,sy);x.scale(s,s);
+  x.fillStyle='#4a2b3c';x.beginPath();x.moveTo(-90,0);x.lineTo(490,0);x.lineTo(465,34);x.lineTo(-60,34);x.fill();
+  seed=8;for(let px=30;px<430;px+=26){const n=1+Math.floor(rnd()*3);for(let k=0;k<n;k++){x.fillStyle=['#6d3b45','#3d3858','#7a4b48','#2f3554'][Math.floor(rnd()*4)];x.fillRect(px,-13*(k+1),24,12)}}
+  x.fillStyle='#b8929a';x.fillRect(-20,-52,26,52);x.restore();
+}
+
+/* ---------- preloader ---------- */
+const map=$('#map'),pre=$('#pre');
+function mapGeo(){const W=innerWidth,H=innerHeight,X=v=>v/1240*W,Y=v=>v/872*H;
+  let g='';for(let v=30;v<W;v+=X(234))g+=`M${v} 0V${H}`;for(let v=20;v<H;v+=Y(150))g+=`M0 ${v}H${W}`;
+  map.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  map.innerHTML=`<path d="${g}" stroke="rgba(255,255,255,.06)" fill="none"/><path id="rt" d="M${X(124)} ${Y(212)}C${X(420)} ${Y(610)} ${X(800)} ${Y(880)} ${X(1114)} ${Y(616)}" stroke="#ff4f12" stroke-width="1.5" fill="none"/>
+  <rect x="${X(124)-3}" y="${Y(212)-3}" width="6" height="6" fill="#fff"/><rect x="${X(1114)-3}" y="${Y(616)-3}" width="6" height="6" fill="#8fa0b8"/><rect id="mk" width="9" height="9" fill="#ff4f12"/>
+  <g fill="#fff" font-size="${Math.max(14,X(18))}"><text x="${X(124)}" y="${Y(212)-14}" text-anchor="end">RTM</text><text x="${Math.min(X(1114)+10,W-36)}" y="${Y(616)+28}">SIN</text></g>`;
+}
+let preStart=null,heroOn=false;
+const DRAW=900,HOLD=120,OPEN=500;
+function startHero(){heroOn=true;$('#stick').classList.remove('reveal-clip');$('#stick').style.clipPath='';pre.remove();setHead(true)}
+function preloader(ts){
+  if(!pre.isConnected)return;
+  preStart??=ts;const t=ts-preStart,p=ease(clamp(t/DRAW)),rt=$('#rt'),len=rt.getTotalLength(),pt=rt.getPointAtLength(len*p);
+  rt.style.strokeDasharray=len;rt.style.strokeDashoffset=len*(1-p);const mk=$('#mk');mk.setAttribute('x',pt.x-4.5);mk.setAttribute('y',pt.y-4.5);
+  $('#day').textContent=Math.max(1,Math.round(p*31));
+  if(t>DRAW+HOLD){const q=ease(clamp((t-DRAW-HOLD)/OPEN));const end=rt.getPointAtLength(len),R=Math.hypot(innerWidth,innerHeight)*1.05*q;
+    // the hero sits above the map while the circle opens from Singapore
+    const s=$('#stick');if(!s._lift){s._lift=1;$('#hero').style.zIndex=45;setHead()}
+    s.style.clipPath=`circle(${R}px at ${end.x}px ${end.y}px)`;
+    if(q>=1){$('#hero').style.zIndex='';startHero();return}}
+  requestAnimationFrame(preloader);
+}
+pre.onclick=()=>{$('#hero').style.zIndex='';startHero()};
+let headShown=-1;
+const HEADS=['Ocean freight\nbetween Europe and Asia','18,400 TEU\non every sailing'];
+function setHead(force){const i=heroP()>.42?1:0;if(i!==headShown||(force&&headShown<0)){headShown=i;type($('#h1'),HEADS[i])}}
+const heroP=()=>clamp(scrollY/Math.max(1,$('#hero').offsetHeight-innerHeight));
+
+/* ---------- scroll + animation loop ---------- */
+let yawS=0;
+const visible=el=>{const r=el.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight};
+function onScroll(){
+  const nav=$('#nav'),y=nav.offsetHeight;
+  const over=s=>{const r=$(s).getBoundingClientRect();return r.top<=y/2&&r.bottom>y/2};
+  nav.classList.toggle('dark',!nav.classList.contains('open')&&(over('#hero')||over('footer')||$('#cta').getBoundingClientRect().top<-200&&over('#cta')));
+  if(heroOn)setHead();
+  const pr=$('#promise').getBoundingClientRect(),k=clamp((innerHeight-pr.top)/(innerHeight+pr.height));
+  const u=$('#crane').clientWidth/580;$('#crane').style.transform=`translateY(${(0.55-k)*300*u}px)`;
+  $('#carried').style.transform=`translateY(${(0.5-k)*120*u}px)`;
+  hideTip();
+}
+addEventListener('scroll',onScroll,{passive:true});
+function loop(ts){
+  const t=ts/1000;
+  if(visible($('#hero'))){
+    const[x,W,H]=fit($('#heroC'));
+    // camera swings from head-on to three-quarter as you scroll
+    const p=ease(clamp(scrollY/($('#hero').offsetHeight*.75)));yawS+=(p-yawS)*.12;
+    const k=Math.max(W/1240,H/872*.75);
+    renderShip(x,W,H,{yaw:yawS*.72,pitch:.82,dist:90,scale:k*(25+yawS*5),cx:W*(.5-.02*yawS),cy:H*(.47-.03*yawS)+Math.sin(t*1.2)*3},t);
+  }
+  if(visible($('#tracking'))){
+    const[x,W,H]=fit($('#topC'));
+    renderShip(x,W,H,{yaw:-Math.PI/2,pitch:Math.PI/2,dist:400,scale:Math.min(W/54,17*W/1192+(W<600?0:2)),cx:W*(.49-shipShift*.12),cy:H*.5+Math.sin(t)*2,flat:true},t*.5);
+    x.fillStyle='rgba(8,30,66,.3)';x.fillRect(0,0,W,H);
+  }
+  if(visible($('#cta')))sunset(t);
+  requestAnimationFrame(loop);
+}
+addEventListener('resize',()=>{if(pre.isConnected)mapGeo();drawDeck();onScroll()});
+
+/* ---------- start ---------- */
+$('#yr').textContent=now.getFullYear();
+drawLanes(false);drawService();show(BOXES.MSKU2045817,false);slide(0);onScroll();
+requestAnimationFrame(loop);
+if(location.hash||scrollY>50||matchMedia('(prefers-reduced-motion: reduce)').matches){startHero()}else{mapGeo();requestAnimationFrame(preloader)}
+document.fonts&&document.fonts.ready.then(drawDeck);
+</script>
+</body>
+</html>
